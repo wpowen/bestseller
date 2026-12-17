@@ -2,7 +2,8 @@
 
 The rewrite for chapter NNN is read from `rewrites/chapter-NNN.md` in the book directory. No model is
 called. Hard contracts from the sentence editor still apply: character names, body sides, knowledge
-versus attitude and the word band, with numbers checked by the looser rule below. Paragraph count may
+versus attitude and the word band, with numbers checked by the looser rule below, and every condition,
+prohibition, hedge and never-claim in the source must survive (propositions.py). Paragraph count may
 change, because the skill merges clipped beats and splits run-on paragraphs. The human-calibrated gate
 and the mechanical fixes in io.process then run on the result, as for every editor.
 """
@@ -14,6 +15,7 @@ import re
 from .adoption import entities
 from .flow import Result
 from .io import read_text
+from .propositions import lost as lost_propositions
 from .text import count, invariant
 
 LAYOUT = {"paragraph_structure", "paragraph_count", "numbers"}
@@ -49,6 +51,7 @@ def polish_from(root, number):
             return Result(text, status="retained", warnings=[dict(external="empty_rewrite")])
         names = entities(ctx, {})
         reasons = [r for r in invariant(text, rewrite, ctx, names, True) if r not in LAYOUT] + numbers(text, rewrite)
+        reasons += [f"proposition_lost:{item['kind']}:{item['clause']}" for item in lost_propositions(text, rewrite)]
         checks = dict(external=dict(rewrite=path.name, original_chars=count(text), rewrite_chars=count(rewrite)))
         if reasons:
             checks["failure"] = dict(stage="external", reason=",".join(reasons))

@@ -14,6 +14,8 @@ from tools.runtime_support import ProjectError, QuotaExhausted, write_runtime
 from .version import VERSION
 from tools.chapter_outputs import has_final
 from tools.book_checkup import clean_prose
+from .humanlike import compare as humanlike_compare
+from .mechanics import scan as mechanics_scan
 
 
 def safe(root, name):
@@ -85,7 +87,7 @@ def chapters(book):
     return sorted(found.items(), key=lambda item: int(item[0]))
 
 
-def policy(book, mode, model, editor="recall"):
+def policy(book, mode, model, editor="recall", number=None):
     data = Path(__file__).parent / "data"
     configuration = dict(
         version=VERSION,
@@ -96,6 +98,11 @@ def policy(book, mode, model, editor="recall"):
             n: read_text(Path(book) / n) for n in ("story_bible.yaml", "deai-context.json") if (Path(book) / n).exists()
         },
     )
+    if editor == "external":
+        from .external import rewrite_path
+
+        source = rewrite_path(book, number) if number else None
+        configuration["rewrite"] = read_text(source) if source and source.is_file() else None
     if editor == "story-deslop":
         from .story_deslop import identity
 
@@ -130,6 +137,20 @@ def keep_previous(report, previous, old_source, source):
     )
 
 
+def humanlike_rows(gates):
+    if not gates:
+        return []
+    out = ["", "## 人写统计门槛", "", "| 章 | 原稿 分/偏离项 | 终稿 分/偏离项 | 终稿通过 |", "|---|---:|---:|---|"]
+    for n, g in gates:
+        a, b = g.get("before", {}), g.get("after", {})
+        before = f"{a.get('score', '?')}/{a.get('breadth', '?')}"
+        after = f"{b.get('score', '?')}/{b.get('breadth', '?')}"
+        verdict = ("是" if b.get("pass") else "否") + ("（变差已回退）" if g.get("regressed") else "")
+        out.append(f"| {int(n)} | {before} | {after} | {verdict} |")
+    out += ["", "门槛：分数<15、偏离项<5、无超标窗口。只看用词与节奏，不看情节。"]
+    return out
+
+
 def summarize(book, statuses):
     rows = [
         "# 全书去 AI 味处理",
@@ -139,12 +160,15 @@ def summarize(book, statuses):
     ]
     bodies = []
     notes = []
+    gates = []
     bible = Path(book) / "story_bible.yaml"
     metadata = yaml.safe_load(read_text(bible)) if bible.exists() else {}
     bodies.append("# " + str((metadata or {}).get("title", Path(book).name)))
     for n, source in chapters(book):
         r = read_json(safe(book, f"final/chapter-{n}.deai.json"), {})
         c = r.get("checks", {})
+        if isinstance(c.get("humanlike"), dict):
+            gates.append((n, c["humanlike"]))
         final = safe(book, f"final/chapter-{n}.md")
         if final.exists():
             bodies.append(f"## 第{int(n)}章\n\n" + read_text(final))
@@ -182,7 +206,12 @@ def summarize(book, statuses):
     save(
         book,
         "final/SUMMARY.md",
-        "\n".join(rows + ["", "风格分仅为检测器指标，人工可读性待抽读。事实与结构提示不计入风格分。", ""] + notes)
+        "\n".join(
+            rows
+            + ["", "风格分仅为检测器指标，人工可读性待抽读。事实与结构提示不计入风格分。", ""]
+            + notes
+            + humanlike_rows(gates)
+        )
         + "\n",
     )
     save(book, "final/book.md", "\n\n".join(bodies) + "\n")
@@ -219,7 +248,7 @@ def process(
             if not text.strip():
                 return "waiting"
             final = safe(root, f"final/chapter-{number}.md")
-            configuration = policy(root, mode, model, editor)
+            configuration = policy(root, mode, model, editor, number)
             if editor == "story-deslop" and not original:
                 from .story_deslop_evidence import chapter_actions
 
@@ -243,7 +272,13 @@ def process(
                 ctx.setdefault("setting", data.get("world", data.get("setting", data.get("premise"))))
             ctx.update(dialogue_mode=mode, word_range=[math.ceil(size * 0.9), math.floor(size * 1.1)])
             ctx["length_range"] = ctx["word_range"]
-            if original:
+            if editor == "external" and not original:
+                from types import SimpleNamespace
+                from .external import polish_from
+
+                llm = SimpleNamespace(calls=[], estimate=lambda: 0)
+                result = polish_from(root, number)(text, ctx, llm)
+            elif original:
                 from types import SimpleNamespace
 
                 llm = SimpleNamespace(calls=[], estimate=lambda: 0)
@@ -304,11 +339,20 @@ def process(
                 report.setdefault("warnings", []).append(dict(rollback="word_band"))
                 result.text = text
                 report.update(text=text, status="retained", complete=False, edits=[])
+            # Mechanical defects are repaired below either way, so they do not count against a rewrite.
+            gate = humanlike_compare(mechanics_scan(text, fix=True)[1], mechanics_scan(result.text, fix=True)[1])
+            report.setdefault("checks", {})["humanlike"] = gate
+            if gate["regressed"] and report.get("status") == "polished":
+                scores = dict(before=gate["before"]["score"], after=gate["after"]["score"])
+                report.setdefault("warnings", []).append(dict(rollback="humanlike", **scores))
+                result.text = text
+                report.update(text=text, status="retained", complete=False, edits=[])
             if read_text(source) != text:
                 report["status"] = "source_changed"
                 save(root, f"final/chapter-{number}.deai.json", report)
                 return "source_changed"
             result.text, report["cleaning"] = clean_prose(result.text)
+            report["mechanics"], result.text = mechanics_scan(result.text, fix=True)
             report["text"] = result.text
             save(work, "output.md", result.text)
             save(root, f"final/chapter-{number}.deai.json", report)

@@ -19,6 +19,8 @@ PYTHONPATH=engine python -m deai run books/my-book --env .env
 PYTHONPATH=engine python -m deai run books/my-book --env .env --editor story-deslop
 # 与写手同时运行，只读已完成检查点，最多并发三章
 PYTHONPATH=engine python -m deai run books/my-book --watch --pipeline --concurrency 3 --env .env
+# 人写统计门槛：不调用模型，给原稿和终稿打分；--write 写 final/HUMANLIKE.md，--strict 有章不通过时退出码为 1
+PYTHONPATH=engine python -m deai score books/my-book --write
 # CLI 原文写作与独立去 AI 分别运行；关闭去 AI 时网页会直接发布原稿终稿
 # 默认只导出 final/ 的终稿；缺章列入说明，不从草稿补齐
 PYTHONPATH=engine python -m exporter books/my-book
@@ -55,6 +57,8 @@ Q1/B 起草允许人物说出读者还不知道的顾虑，动作或对白已表
 PYTHONPATH=engine python -m tools.deai_reader_trial prepare samples.json trial --repeat scene1 raw
 PYTHONPATH=engine python -m tools.deai_reader_trial score trial/组织者/盲号.json trial/反馈.txt --pair raw edit
 ```
+
+去 AI 发布前另有一道不调用模型的人写统计门槛（`deai/humanlike.py`）。阈值用起点、晋江、番茄榜单作品 19 章公开章节的统计量校准（只存数字，不存原文），看句长、逗号、短段、的/了、比喻词、无说话人对白等 70 多项。分数 <15、偏离项 <5、没有超标的 1500 字窗口才算通过；留一法人写误判 2/19，MiniMax 原稿检出 12/14。改写稿比原稿明显变差（原稿通过而终稿不通过，或分数涨 5 分以上）时，终稿回退为原稿（句级编辑器和 story-deslop 都适用），记 `rollback: humanlike`；不足 800 字的章节只记录不回退。发布前还会修相邻重复句和汉字间的半角标点（`deai/mechanics.py`），空引号只报告。每章结果在 `.deai.json` 的 `checks.humanlike` 与 `mechanics`，全书汇总在 `SUMMARY.md` 末尾。门槛只看用词与节奏，不看情节、人物与事实。
 
 `samples.json` 提供 `samples` 数组，每项有 `group`、`arm` 和 `text`。将读本和反馈表交给读者，填写后再对照盲号。完全相同的重复文本可测同一读者两次评分的波动。
 

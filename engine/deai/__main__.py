@@ -38,8 +38,22 @@ def main(argv=None):
     run.add_argument("--chapters", type=chapter_range)
     run.add_argument("--model", choices=("MiniMax-M3.1-Flash", "MiniMax-M3"), default="MiniMax-M3.1-Flash")
     run.add_argument("--dialogue-mode", choices=("local", "scene", "actor"), default="local")
-    run.add_argument("--editor", choices=("recall", "story-deslop"), default="recall")
+    run.add_argument(
+        "--editor",
+        choices=("recall", "story-deslop", "external"),
+        default="recall",
+        help="external：不调用模型，发布 rewrites/chapter-NNN.md 里的外部改写（如去 AI 味 skill），照样过全部门槛",
+    )
+    score = sub.add_parser("score", help="人写统计门槛：不调用模型，给原稿和终稿打分")
+    score.add_argument("target", type=Path, help="书目录或单个.md文件")
+    score.add_argument("--json", action="store_true", help="每章一行JSON")
+    score.add_argument("--write", action="store_true", help="同时写入 final/HUMANLIKE.md")
+    score.add_argument("--strict", action="store_true", help="有章不通过时退出码为1")
     args = parser.parse_args(argv)
+    if args.command == "score":
+        from .humanlike_report import main as score_main
+
+        return score_main(args)
     single = args.bookdir.resolve() if args.bookdir.is_file() else None
     if single and single.suffix.lower() != ".md":
         parser.error("单文件输入须为Markdown正文")
@@ -61,7 +75,7 @@ def main(argv=None):
             raise InterruptedError("Interrupted")
         try:
             options = dict(preserve=args.pipeline, original=args.original) if args.pipeline or args.original else {}
-            if args.editor == "story-deslop" and not args.original:
+            if args.editor != "recall" and not args.original:
                 options["editor"] = args.editor
             return process(
                 args.bookdir, number, source, args.env, args.dialogue_mode, polish, MiniMax, args.model, **options

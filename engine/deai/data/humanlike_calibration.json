@@ -1,0 +1,417 @@
+{
+ "band": {
+  "s.sent_mean": [
+   18.694,
+   38.252
+  ],
+  "s.comma_per_sent": [
+   1.191,
+   2.701
+  ],
+  "s.para_short_ratio": [
+   0.043,
+   0.29
+  ],
+  "s.para_mean": [
+   22.789,
+   53.884
+  ],
+  "x.de": [
+   28.428,
+   53.352
+  ],
+  "x.le": [
+   8.91,
+   26.83
+  ],
+  "x.di-adv": [
+   0.579,
+   9.315
+  ],
+  "r.structure.simile-density": [
+   0.0,
+   4.449
+  ]
+ },
+ "cap": {
+  "r.cliche.mouth-arc": 0.35,
+  "r.cliche.mouth-up": 0.434,
+  "r.cliche.eye-flash": 0.35,
+  "r.cliche.imperceptible": 0.35,
+  "r.cliche.warm-current": 0.35,
+  "r.cliche.heart-jolt": 0.517,
+  "r.cliche.emotion-idiom": 0.387,
+  "r.cliche.breath": 0.983,
+  "r.cliche.pupil": 0.35,
+  "r.cliche.frozen-time": 0.491,
+  "r.cliche.heartbeat": 0.35,
+  "r.cliche.a-trace-of": 0.35,
+  "r.cliche.meaningful": 1.051,
+  "r.cliche.voice": 0.35,
+  "r.cliche.murmur": 0.577,
+  "r.cliche.freeze": 0.35,
+  "r.cliche.firm-gaze": 0.35,
+  "r.cliche.time-passes": 0.57,
+  "r.cliche.silence": 1.14,
+  "r.cliche.air-smell": 0.35,
+  "r.cliche.weather-opening": 0.466,
+  "r.cliche.complex-emotion": 0.35,
+  "r.structure.not-but": 0.869,
+  "r.structure.not-but-loose": 0.869,
+  "r.structure.rather-than": 0.35,
+  "r.structure.not-only-but": 0.35,
+  "r.structure.so-called": 0.35,
+  "r.structure.once-never": 0.35,
+  "r.structure.true-x": 0.35,
+  "r.structure.self-qa": 0.35,
+  "r.structure.triple-repeat": 0.517,
+  "r.structure.as-time-passes": 0.35,
+  "r.structure.dash": 4.195,
+  "r.structure.all-this": 0.35,
+  "r.structure.like-or-like": 0.35,
+  "r.structure.no-no-only": 0.35,
+  "r.structure.personify": 0.35,
+  "r.telling.felt-emotion": 0.643,
+  "r.telling.unprecedented": 0.35,
+  "r.telling.epiphany": 0.643,
+  "r.telling.rush-to-heart": 0.35,
+  "r.sublimation.beginning": 0.35,
+  "r.sublimation.fate-gear": 0.35,
+  "r.sublimation.narrator-foreshadow": 0.35,
+  "r.sublimation.maybe-this-is": 0.35,
+  "r.sublimation.grand-words": 0.509,
+  "r.sublimation.ending-reflection": 0.35,
+  "r.dialogue.adverb-tag": 0.684,
+  "r.dialogue.explain-feeling": 0.35,
+  "r.dialogue.ai-filler": 0.386,
+  "r.modifier.slightly": 1.503,
+  "r.modifier.faint": 1.303,
+  "r.modifier.adjective-stack": 0.35,
+  "r.modifier.involuntary": 1.552,
+  "r.connector.essay": 0.525,
+  "r.residue.chat": 0.35,
+  "r.residue.markdown": 0.35,
+  "x.press": 1.145,
+  "x.like": 2.546,
+  "x.simile-all": 5.127,
+  "x.simile-swap": 0.444,
+  "x.suddenly": 1.474,
+  "x.semicolon": 1.842,
+  "x.slowly": 2.101,
+  "x.zero-tag-dialogue": 11.536,
+  "x.one-word-para": 2.07,
+  "x.first-look-then": 0.35,
+  "x.not-like-pair": 0.35,
+  "x.not-x-also-not": 0.35,
+  "x.no-reply": 0.35
+ },
+ "reversed": [
+  "r.cliche.radiance",
+  "r.cliche.smile",
+  "r.structure.idiom-stack",
+  "r.structure.under-the",
+  "r.telling.heart-filled",
+  "r.telling.inner-depth",
+  "r.sublimation.this-moment",
+  "r.dialogue.tag-density",
+  "r.dialogue.essay-connector",
+  "r.modifier.reduplicated-adverb",
+  "r.modifier.intensifier",
+  "r.connector.common",
+  "r.residue.halfwidth",
+  "x.zhe"
+ ],
+ "overdo": {
+  "x.le": 26.83,
+  "x.zhe": 14.447,
+  "x.de": 53.352
+ },
+ "median": {
+  "s.sent_mean": 25.254,
+  "s.comma_per_sent": 1.754,
+  "s.para_short_ratio": 0.127,
+  "s.para_mean": 31.727,
+  "x.de": 40.452,
+  "x.le": 18.226,
+  "x.di-adv": 3.627,
+  "r.structure.simile-density": 0.941
+ },
+ "short": {
+  "band": {
+   "s.sent_mean": [
+    15.794,
+    42.353
+   ],
+   "s.comma_per_sent": [
+    0.861,
+    2.91
+   ],
+   "s.para_short_ratio": [
+    0.0,
+    0.32
+   ],
+   "s.para_mean": [
+    20.15,
+    57.657
+   ],
+   "x.de": [
+    23.214,
+    56.018
+   ],
+   "x.le": [
+    5.737,
+    26.185
+   ],
+   "x.di-adv": [
+    0.0,
+    13.027
+   ],
+   "r.structure.simile-density": [
+    0.0,
+    6.356
+   ]
+  },
+  "cap": {
+   "r.cliche.mouth-arc": 0.35,
+   "r.cliche.mouth-up": 1.305,
+   "r.cliche.eye-flash": 1.372,
+   "r.cliche.imperceptible": 0.35,
+   "r.cliche.warm-current": 0.35,
+   "r.cliche.pupil": 0.35,
+   "r.cliche.heartbeat": 0.35,
+   "r.cliche.a-trace-of": 0.35,
+   "r.cliche.voice": 0.35,
+   "r.cliche.murmur": 1.3,
+   "r.cliche.freeze": 0.35,
+   "r.cliche.firm-gaze": 0.35,
+   "r.cliche.silence": 2.73,
+   "r.cliche.air-smell": 0.35,
+   "r.cliche.weather-opening": 1.375,
+   "r.cliche.complex-emotion": 0.35,
+   "r.structure.not-but": 1.341,
+   "r.structure.rather-than": 0.35,
+   "r.structure.not-only-but": 0.35,
+   "r.structure.so-called": 0.35,
+   "r.structure.once-never": 0.35,
+   "r.structure.true-x": 0.35,
+   "r.structure.self-qa": 0.35,
+   "r.structure.as-time-passes": 0.35,
+   "r.structure.under-the": 0.35,
+   "r.structure.dash": 6.659,
+   "r.structure.all-this": 0.35,
+   "r.structure.like-or-like": 0.35,
+   "r.structure.no-no-only": 0.35,
+   "r.structure.personify": 0.35,
+   "r.telling.unprecedented": 0.35,
+   "r.telling.rush-to-heart": 0.35,
+   "r.sublimation.beginning": 0.35,
+   "r.sublimation.fate-gear": 0.35,
+   "r.sublimation.narrator-foreshadow": 0.35,
+   "r.sublimation.maybe-this-is": 0.35,
+   "r.sublimation.ending-reflection": 0.35,
+   "r.dialogue.explain-feeling": 0.35,
+   "r.dialogue.ai-filler": 1.351,
+   "r.modifier.adjective-stack": 0.35,
+   "r.modifier.involuntary": 2.263,
+   "r.connector.essay": 1.365,
+   "r.residue.chat": 0.35,
+   "r.residue.markdown": 0.35,
+   "x.press": 2.743,
+   "x.like": 4.074,
+   "x.simile-swap": 1.325,
+   "x.suddenly": 5.473,
+   "x.semicolon": 4.418,
+   "x.slowly": 6.861,
+   "x.zero-tag-dialogue": 14.303,
+   "x.one-word-para": 4.074,
+   "x.first-look-then": 0.35,
+   "x.not-like-pair": 0.35,
+   "x.not-x-also-not": 0.35,
+   "x.no-reply": 1.293
+  },
+  "reversed": [
+   "r.cliche.heart-jolt",
+   "r.cliche.emotion-idiom",
+   "r.cliche.breath",
+   "r.cliche.frozen-time",
+   "r.cliche.meaningful",
+   "r.cliche.radiance",
+   "r.cliche.time-passes",
+   "r.cliche.smile",
+   "r.structure.not-but-loose",
+   "r.structure.triple-repeat",
+   "r.structure.idiom-stack",
+   "r.telling.felt-emotion",
+   "r.telling.heart-filled",
+   "r.telling.inner-depth",
+   "r.telling.epiphany",
+   "r.sublimation.grand-words",
+   "r.sublimation.this-moment",
+   "r.dialogue.adverb-tag",
+   "r.dialogue.tag-density",
+   "r.dialogue.essay-connector",
+   "r.modifier.reduplicated-adverb",
+   "r.modifier.intensifier",
+   "r.modifier.slightly",
+   "r.modifier.faint",
+   "r.connector.common",
+   "r.residue.halfwidth",
+   "x.simile-all",
+   "x.zhe"
+  ],
+  "overdo": {
+   "x.le": 26.185,
+   "x.zhe": 16.097,
+   "x.de": 56.018
+  },
+  "median": {
+   "s.sent_mean": 26,
+   "s.comma_per_sent": 1.8,
+   "s.para_short_ratio": 0.115,
+   "s.para_mean": 32.56,
+   "x.de": 41.152,
+   "x.le": 18.051,
+   "x.di-adv": 2.475,
+   "r.structure.simile-density": 0.0
+  }
+ },
+ "win": {
+  "band": {
+   "s.sent_mean": [
+    18.549,
+    38.294
+   ],
+   "s.comma_per_sent": [
+    1.173,
+    2.7
+   ],
+   "s.para_short_ratio": [
+    0.013,
+    0.297
+   ],
+   "s.para_mean": [
+    22.113,
+    58.741
+   ],
+   "x.de": [
+    25.333,
+    52.204
+   ],
+   "x.le": [
+    7.53,
+    27.519
+   ],
+   "x.di-adv": [
+    0.659,
+    9.716
+   ],
+   "r.structure.simile-density": [
+    0.0,
+    4.829
+   ]
+  },
+  "cap": {
+   "r.cliche.mouth-arc": 0.35,
+   "r.cliche.mouth-up": 1.076,
+   "r.cliche.eye-flash": 0.709,
+   "r.cliche.imperceptible": 0.35,
+   "r.cliche.warm-current": 0.35,
+   "r.cliche.breath": 0.732,
+   "r.cliche.pupil": 0.35,
+   "r.cliche.frozen-time": 0.35,
+   "r.cliche.heartbeat": 0.35,
+   "r.cliche.a-trace-of": 0.35,
+   "r.cliche.voice": 0.35,
+   "r.cliche.murmur": 0.731,
+   "r.cliche.freeze": 0.35,
+   "r.cliche.firm-gaze": 0.35,
+   "r.cliche.air-smell": 0.35,
+   "r.cliche.weather-opening": 0.723,
+   "r.cliche.complex-emotion": 0.35,
+   "r.structure.rather-than": 0.35,
+   "r.structure.not-only-but": 0.35,
+   "r.structure.so-called": 0.35,
+   "r.structure.once-never": 0.35,
+   "r.structure.true-x": 0.35,
+   "r.structure.self-qa": 0.35,
+   "r.structure.as-time-passes": 0.35,
+   "r.structure.dash": 5.059,
+   "r.structure.all-this": 0.35,
+   "r.structure.like-or-like": 0.35,
+   "r.structure.no-no-only": 0.35,
+   "r.structure.personify": 0.35,
+   "r.telling.heart-filled": 0.35,
+   "r.telling.unprecedented": 0.35,
+   "r.telling.rush-to-heart": 0.35,
+   "r.sublimation.beginning": 0.35,
+   "r.sublimation.fate-gear": 0.35,
+   "r.sublimation.narrator-foreshadow": 0.35,
+   "r.sublimation.maybe-this-is": 0.35,
+   "r.sublimation.ending-reflection": 0.35,
+   "r.dialogue.explain-feeling": 0.35,
+   "r.dialogue.ai-filler": 0.728,
+   "r.modifier.slightly": 2.184,
+   "r.modifier.adjective-stack": 0.35,
+   "r.modifier.involuntary": 1.453,
+   "r.connector.essay": 0.727,
+   "r.residue.chat": 0.35,
+   "r.residue.markdown": 0.35,
+   "r.residue.halfwidth": 0.35,
+   "x.press": 0.727,
+   "x.like": 3.635,
+   "x.simile-swap": 0.727,
+   "x.suddenly": 1.462,
+   "x.semicolon": 1.459,
+   "x.slowly": 2.2,
+   "x.zero-tag-dialogue": 11.694,
+   "x.one-word-para": 2.906,
+   "x.first-look-then": 0.35,
+   "x.not-like-pair": 0.35,
+   "x.not-x-also-not": 0.35,
+   "x.no-reply": 0.728
+  },
+  "reversed": [
+   "r.cliche.heart-jolt",
+   "r.cliche.emotion-idiom",
+   "r.cliche.meaningful",
+   "r.cliche.radiance",
+   "r.cliche.time-passes",
+   "r.cliche.silence",
+   "r.cliche.smile",
+   "r.structure.not-but",
+   "r.structure.not-but-loose",
+   "r.structure.triple-repeat",
+   "r.structure.idiom-stack",
+   "r.structure.under-the",
+   "r.telling.felt-emotion",
+   "r.telling.inner-depth",
+   "r.telling.epiphany",
+   "r.sublimation.grand-words",
+   "r.sublimation.this-moment",
+   "r.dialogue.adverb-tag",
+   "r.dialogue.tag-density",
+   "r.dialogue.essay-connector",
+   "r.modifier.reduplicated-adverb",
+   "r.modifier.intensifier",
+   "r.modifier.faint",
+   "r.connector.common",
+   "x.simile-all",
+   "x.zhe"
+  ],
+  "overdo": {
+   "x.le": 27.519,
+   "x.zhe": 12.639,
+   "x.de": 52.204
+  },
+  "median": {
+   "s.sent_mean": 24.952,
+   "s.comma_per_sent": 1.792,
+   "s.para_short_ratio": 0.133,
+   "s.para_mean": 32.801,
+   "x.de": 40.265,
+   "x.le": 18.659,
+   "x.di-adv": 4.226,
+   "r.structure.simile-density": 0.85
+  }
+ }
+}

@@ -61,6 +61,14 @@
 
 `appeal_reference_openings.yaml` 当前只有注释和空模板，未包含小说开篇原文；复制没有补造榜单语料，也不代表已有榜单对标证据。若以后加入作品摘录，仍须另核实具体内容的授权。
 
+## 6. MAXCUK/renwei（deai 人写统计门槛）
+
+- 固定提交：`476dc23138bee549df2fac3f76484552b59a8e57`（官方默认分支）。
+- 实际许可：MIT，Copyright (c) 2026 mol。LICENSE 原文随数据保存在 `engine/deai/data/humanlike_rules.LICENSE`。
+- 规则文件：https://raw.githubusercontent.com/MAXCUK/renwei/476dc23138bee549df2fac3f76484552b59a8e57/skills/renwei-deai/data/rules.json
+
+采用：`engine/deai/data/humanlike_rules.json` 是该提交 `rules.json` 的原样副本，只作计数特征。上游的每万字限额与评级不采用；阈值改由 `humanlike_calibration.json` 给出。该校准文件只含统计量（分位数、中位数、上限），来自起点、晋江、番茄榜单作品的公开免费章节与 MiniMax、Claude 稿件的对比，不含任何小说原文。
+
 ## 未确认与未采用
 
 ainovel-cli 的 MIT 授权及禁用词表的 MIT 许可未确认，因此未采用该表。AGPL 项目没有取得商业授权，因此仅留通用概念笔记。除 chinese-novelist README 展示的版本文字外，其余来源未据提交推断版本号。实际运行接入、生成质量与读者验收由核心任务验证，本次无模型调用。

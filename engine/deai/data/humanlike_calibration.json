@@ -31,6 +31,22 @@
   "r.structure.simile-density": [
    0.0,
    4.449
+  ],
+  "s.para_end_quote": [
+   0.066,
+   0.724
+  ],
+  "s.shortend_run": [
+   0.0,
+   15.0
+  ],
+  "s.sent_long45": [
+   0.022,
+   0.359
+  ],
+  "s.adj_diff": [
+   13.223,
+   27.339
   ]
  },
  "cap": {
@@ -103,7 +119,8 @@
   "x.first-look-then": 0.35,
   "x.not-like-pair": 0.35,
   "x.not-x-also-not": 0.35,
-  "x.no-reply": 0.35
+  "x.no-reply": 0.35,
+  "x.stock-reaction": 0.509
  },
  "reversed": [
   "r.cliche.radiance",
@@ -124,7 +141,8 @@
  "overdo": {
   "x.le": 26.83,
   "x.zhe": 14.447,
-  "x.de": 53.352
+  "x.de": 53.352,
+  "x.jiu-hen": 7.823
  },
  "median": {
   "s.sent_mean": 25.254,
@@ -134,7 +152,13 @@
   "x.de": 40.452,
   "x.le": 18.226,
   "x.di-adv": 3.627,
-  "r.structure.simile-density": 0.941
+  "r.structure.simile-density": 0.941,
+  "s.para_end_quote": 0.261,
+  "s.shortend_run": 1.136,
+  "s.sent_long45": 0.153,
+  "s.adj_diff": 19.309,
+  "x.jiu-hen": 3.82,
+  "x.particle": 2.316
  },
  "short": {
   "band": {
@@ -169,6 +193,22 @@
    "r.structure.simile-density": [
     0.0,
     6.356
+   ],
+   "s.para_end_quote": [
+    0.006,
+    0.825
+   ],
+   "s.shortend_run": [
+    0.0,
+    28.269
+   ],
+   "s.sent_long45": [
+    0.021,
+    0.402
+   ],
+   "s.adj_diff": [
+    10.423,
+    31.374
    ]
   },
   "cap": {
@@ -227,7 +267,8 @@
    "x.first-look-then": 0.35,
    "x.not-like-pair": 0.35,
    "x.not-x-also-not": 0.35,
-   "x.no-reply": 1.293
+   "x.no-reply": 1.293,
+   "x.stock-reaction": 2.107
   },
   "reversed": [
    "r.cliche.heart-jolt",
@@ -262,7 +303,8 @@
   "overdo": {
    "x.le": 26.185,
    "x.zhe": 16.097,
-   "x.de": 56.018
+   "x.de": 56.018,
+   "x.jiu-hen": 8.737
   },
   "median": {
    "s.sent_mean": 26,
@@ -272,7 +314,13 @@
    "x.de": 41.152,
    "x.le": 18.051,
    "x.di-adv": 2.475,
-   "r.structure.simile-density": 0.0
+   "r.structure.simile-density": 0.0,
+   "s.para_end_quote": 0.231,
+   "s.shortend_run": 0.0,
+   "s.sent_long45": 0.171,
+   "s.adj_diff": 18.882,
+   "x.jiu-hen": 3.713,
+   "x.particle": 1.238
   }
  },
  "win": {
@@ -308,6 +356,22 @@
    "r.structure.simile-density": [
     0.0,
     4.829
+   ],
+   "s.para_end_quote": [
+    0.054,
+    0.662
+   ],
+   "s.shortend_run": [
+    0.0,
+    15.849
+   ],
+   "s.sent_long45": [
+    0.024,
+    0.374
+   ],
+   "s.adj_diff": [
+    11.834,
+    28.965
    ]
   },
   "cap": {
@@ -368,7 +432,8 @@
    "x.first-look-then": 0.35,
    "x.not-like-pair": 0.35,
    "x.not-x-also-not": 0.35,
-   "x.no-reply": 0.728
+   "x.no-reply": 0.728,
+   "x.stock-reaction": 0.732
   },
   "reversed": [
    "r.cliche.heart-jolt",
@@ -401,7 +466,8 @@
   "overdo": {
    "x.le": 27.519,
    "x.zhe": 12.639,
-   "x.de": 52.204
+   "x.de": 52.204,
+   "x.jiu-hen": 7.948
   },
   "median": {
    "s.sent_mean": 24.952,
@@ -411,7 +477,13 @@
    "x.de": 40.265,
    "x.le": 18.659,
    "x.di-adv": 4.226,
-   "r.structure.simile-density": 0.85
+   "r.structure.simile-density": 0.85,
+   "s.para_end_quote": 0.245,
+   "s.shortend_run": 0.0,
+   "s.sent_long45": 0.177,
+   "s.adj_diff": 18.41,
+   "x.jiu-hen": 3.592,
+   "x.particle": 1.737
   }
  }
 }

@@ -127,3 +127,46 @@ def test_external_rewrite_is_published_through_the_same_guards(tmp_path):
     assert run() == "cached"
     rewrite.write_text(source.replace("，", "。"), encoding="utf-8")  # reads more machine-made
     assert run() == "retained" and final.read_text() == source
+
+
+def test_v24_structure_features_follow_their_definitions():
+    text = "他走进门，屋里没人。\n“谁？”\n他回头。\n灯灭了。\n风停了。"
+    values = humanlike.features(text)
+    assert values["s.para_end_quote"] == 1 / 5
+    assert values["s.shortend_run"] == 1 / 5 * 100  # only paragraphs 3-5; a dialogue-only paragraph has no narration
+    assert values["s.sent_long45"] == 0
+    flowing = humanlike.features(FLOWING)
+    assert flowing["s.sent_long45"] > 0.5 and flowing["s.adj_diff"] > humanlike.features(TELEGRAPHIC)["s.adj_diff"]
+
+
+def test_clipped_rhythm_trips_the_new_structure_bands():
+    flagged = {x["feature"] for x in humanlike.evaluate(TELEGRAPHIC)["issues"]}
+    assert {"s.sent_long45", "s.adj_diff", "s.shortend_run"} <= flagged
+
+
+def test_jiu_hen_and_particles_are_advice_only():
+    plain = FLOWING.replace("就", "便").replace("很", "极")
+    result = humanlike.evaluate(plain)
+    advice = {x["feature"] for x in result["gaps_to_median"]}
+    assert {"x.jiu-hen", "x.particle"} <= advice
+    assert not any(x["feature"] in ("x.jiu-hen", "x.particle") and x["penalty"] for x in result["issues"])
+
+
+def test_stock_reaction_counts_in_narration_only():
+    narrated = FLOWING.replace("算是给自己找了个台阶", "喉结滚了滚，指尖微微发颤，眼眶发红")
+    spoken = FLOWING.replace("算是给自己找了个台阶", "说“我喉结滚了滚，指尖微微发颤，眼眶发红”")
+    assert humanlike.features(narrated)["x.stock-reaction"] > humanlike.CALIBRATION["cap"]["x.stock-reaction"]
+    assert humanlike.features(spoken)["x.stock-reaction"] == 0
+
+
+def test_dry_narration_is_a_hint_without_penalty():
+    issues = {x["feature"]: x for x in humanlike.evaluate(TELEGRAPHIC)["issues"]}
+    assert issues["x.dry-narration"]["penalty"] == 0
+
+
+def test_mechanics_reports_generation_residue_and_strips_bold():
+    text = "他说**好**。\n（此处省略三百字）\n作为一个AI，我无法继续创作。\n细纲写着他走了"
+    issues, fixed = scan(text, fix=True)
+    assert {"bold", "placeholder", "ai-self", "meta-word", "truncated"} <= {i["type"] for i in issues}
+    assert fixed.split("\n")[0] == "他说好。"
+    assert not scan(FLOWING)[0]

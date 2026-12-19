@@ -1,0 +1,127 @@
+# Sentence-level AI tells for Chinese web-novel narration (de-ai rules v2.5).
+#
+# Why this exists: the chapter gate (humanlike.py) averages over a whole chapter,
+# and the older sentence patterns (deai_recall.yaml, sentence_patterns.yaml) fire
+# about as often on ranked human chapters (2.27 per 1000 Han) as on MiniMax drafts
+# (2.36), so the repair budget went to sentences humans also write. Every rule
+# here was kept only if it stayed near zero on 19 human chapters plus a 3-chapter
+# held-out human set, while recurring across MiniMax books.
+#
+# Measured (flags per 1000 Han): human 0.14, held-out human 0.00,
+# MiniMax drafts 2.90, MiniMax after engine de-AI 2.69, held-out MiniMax book 1.82.
+#
+# tier A: flag every hit (severity 2).
+# tier B: humans use it too; flag only hits beyond `limit` per chapter (severity 1).
+# models: where the tell is documented. "mm" (MiniMax) is measured on our corpus;
+#         the others come from published de-AI skills and are untested here.
+# Dialogue inside quotes is masked first, so a character's own speech is never flagged.
+version: 2026-12-18-v2.5
+look: (?:目光|眼神|眸光|眸色|眼底|眼眸|瞳孔|视线)
+face: (?:脸色|神情|表情)
+rules:
+  - id: beat.gaze-shift
+    tier: A
+    models: [mm, deepseek, qwen]
+    regex: '{look}(?:微微)?(?:一变|一沉|一凛|一凝|一暗|一冷|一缩|微变|微凝|微沉|微闪|一闪|骤冷|骤缩|微眯)'
+    advice: 删掉，或换成这个人接下来做的具体动作或说的话
+  - id: beat.face-shift
+    tier: A
+    models: [mm]
+    regex: '{face}(?:一变|微变|骤变|一僵|一白|一沉)'
+    advice: 删掉；要表现震惊就写他停了什么、说错了什么
+  - id: beat.step-stall
+    tier: A
+    models: [mm, deepseek]
+    regex: '(?:脚步|动作|身形|手上的动作|指尖)(?:微微)?(?:一顿|微顿|一滞|一僵|顿住|停滞)'
+    advice: 删掉，或直接写他为什么停、停下后看见了什么
+  - id: beat.lip-curve
+    tier: A
+    models: [mm, gpt, claude]
+    regex: '(?:唇角|嘴角)(?:微微|轻轻)?(?:上扬|一勾|勾起|弯起|扯了扯|微翘|抿成一条线|绷紧)'
+    advice: 删掉，或改成一句带情绪的台词
+  - id: beat.silence
+    tier: A
+    models: [mm, gpt, claude]
+    regex: '(?:沉默|静默)(?:了)?(?:片刻|一瞬|几息|半晌)'
+    advice: 删掉，直接接下一句台词
+  - id: beat.sudden-laugh
+    tier: A
+    models: [mm]
+    regex: '(?:忽然|突然)(?:轻)?笑了|轻笑一声|低笑一声'
+    advice: 写清笑的对象和原因，或删掉
+  - id: tag.elegant
+    tier: A
+    models: [mm, deepseek]
+    regex: '(?:厉声|温声|冷声|柔声|淡声|低声喝)道'
+    advice: 改回“道”或“说”，语气留给台词本身
+  - id: fill.sound-beat
+    tier: A
+    models: [mm]
+    regex: '一声(?:极轻|沉闷|闷响的|极低)的?|传来一声|(?:金属|骨骼|布料|石头)?摩擦声'
+    advice: 写清是什么东西发出的声音，或删掉
+  - id: fill.time-jump
+    tier: A
+    models: [mm, deepseek]
+    regex: '下一瞬|下一息|不知何时|随即'
+    advice: 删掉连接词，让两个动作直接挨着
+  - id: fill.inch-by-inch
+    tier: A
+    models: [mm]
+    regex: '一寸(?:一)?寸|严丝合缝|忽明忽暗'
+    advice: 换成本场景独有的细节
+  - id: shape.that-is-not
+    tier: A
+    models: [mm, gpt, claude, deepseek]
+    regex: '那(?:并)?不是[^。！？\n]{1,18}[，,]\s*(?:是|而是)'
+    advice: 直接写“是什么”，去掉先否定再揭晓的转折
+  - id: shape.afterglow
+    tier: A
+    models: [mm, gpt, claude]
+    regex: '只剩(?:下)?[^。！？\n]{1,30}(?:以及|和|与)[^。！？\n]{1,30}[。！]?$'
+    advice: 不要用余韵句收尾，停在动作或台词上
+  - id: soft.deep-voice
+    tier: B
+    limit: 2
+    models: [mm]
+    regex: '沉声道|沉声说'
+    advice: 人写的仙侠也常用“沉声道”，一章两次以内不管
+  - id: soft.not-but
+    tier: B
+    limit: 1
+    models: [mm, gpt, claude, deepseek]
+    regex: '不是[^。！？\n，,]{1,12}[，,]\s*而是'
+    advice: 人写也用“不是…而是”，一章一次可以，多了改成直说
+  - id: soft.suddenly
+    tier: B
+    limit: 3
+    models: [mm]
+    regex: '忽然|骤然|蓦地|陡然'
+    advice: 一章超过三次就删到一两次
+  - id: soft.look-up
+    tier: B
+    limit: 2
+    models: [mm]
+    regex: '抬眼|抬眸|垂眸|眯起眼'
+    advice: 同一章别反复用眼部小动作当节拍
+  - id: soft.knuckle
+    tier: B
+    limit: 1
+    models: [mm]
+    regex: '指节(?:发白|泛白|收紧|绷紧)|攥紧了?拳|握紧了?(?:拳|刀柄|剑柄)'
+    advice: 紧张换个写法，或只留一次
+  - id: soft.tide-simile
+    tier: B
+    limit: 1
+    models: [mm, gpt]
+    regex: '潮水般|如潮水|像潮水|如同潮水'
+    advice: 比喻换成本书世界里的东西
+  - id: soft.hyperbole-even
+    tier: B
+    limit: 1
+    models: [mm, gpt]
+    regex: '连[^。！？\n，,]{1,8}都(?:没|不|未)(?:有)?(?:惊动|发出|留下|察觉)'
+    advice: 夸张只留一次，其余写实
+beat_run:
+  max_han: 12
+  min_run: 3
+  advice: 连续三段以上的短句独段是模型的“镜头节拍”，合并成一两段，或给其中一段补上细节

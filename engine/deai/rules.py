@@ -202,6 +202,10 @@ def detect(text, rows=None, rules=None):
                     continue
                 result.append(dict(row, type=kind, rule=rule, severity=2, source="rule"))
     if using_default:
+        from .sentence_flags import flag
+
+        # v2.5: tells measured near zero in human chapters go first, so the repair budget reaches them.
+        result = flag(text, rows) + result
         views = {r["sid"]: re.sub(r'“[^”]*”|「[^」]*」|"[^"\n]*"', lambda m: " " * len(m[0]), r["text"]) for r in rows}
         last = {r["pid"]: r["sid"] for r in rows}
         for item in RECALL["patterns"]:
